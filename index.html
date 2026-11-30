@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новогодний календарь команды</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Блок 1: Приветствие + отрывной календарик -->
+    <header class="hero-block">
+      <div class="hero-copy">
+        <span class="badge">Зимний выпуск • 31 день</span>
+        <h1>Привет, коллеги!</h1>
+        <p>С первым днём декабря! Этот год почти пришел к своему логическому завершению, поэтому чтобы насладиться и провести эти дни с пользой - каждый день будет маленький повод отвлечься и улыбнуться. Пусть сегодня у каждого найдётся минутка на что-нибудь приятное. Хорошего дня!</p>
+      </div>
+
+      <div class="tear-calendar-wrap">
+        <div class="tear-pad" id="tearPad">
+            <div class="tear-binding">
+              <span class="rivet"></span>
+              <span class="tear-month" id="tearMonthLabel">НОЯБРЬ</span>
+              <span class="rivet"></span>
+            </div>
+          <div
+            class="tear-sheet"
+            id="tearSheet"
+            role="button"
+            tabindex="0"
+            aria-label="Потяните вниз или нажмите, чтобы оторвать лист"
+          >
+            <div class="tear-body">
+              <div class="tear-bunting" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tear-day" id="tearDayNumber">30</div>
+              <div class="tear-weekday" id="tearWeekdayLabel">ПОНЕДЕЛЬНИК</div>
+            </div>
+          </div>
+        </div>
+        <div class="tear-hint" id="tearHint" role="status">Потяните лист вниз или нажмите на него</div>
+        <a class="tear-jump" id="firstDoorLink" href="#day-1" hidden>Открой дверцу № 1</a>
+      </div>
+    </header>
+
+    <!-- Блок 2: Отсчёт до Нового года с пышной веточкой по верхнему краю -->
+    <div class="countdown-section-wrap">
+      <div class="garland-overlay" aria-hidden="true">
+        <svg class="pine-garland" viewBox="0 0 1200 175" fill="none">
+          <path
+            id="pineGarlandStem"
+            d="M0 54 C 195 102, 375 28, 595 84 C 805 124, 975 34, 1200 58"
+            stroke="#244324"
+            stroke-width="8.5"
+            stroke-linecap="round"
+          />
+
+          <g id="pineNeedlesGroup" stroke-linecap="round"></g>
+
+          <!-- Огоньки -->
+          <g fill="#fff4c2">
+            <circle cx="80" cy="40" r="3.4" />
+            <circle cx="160" cy="92" r="3.4" />
+            <circle cx="270" cy="68" r="3.4" />
+            <circle cx="390" cy="30" r="3.4" />
+            <circle cx="510" cy="70" r="3.4" />
+            <circle cx="650" cy="102" r="3.4" />
+            <circle cx="780" cy="92" r="3.4" />
+            <circle cx="915" cy="38" r="3.4" />
+            <circle cx="1050" cy="66" r="3.4" />
+            <circle cx="1140" cy="50" r="3.4" />
+          </g>
+
+          <g id="pineOrnaments"></g>
+        </svg>
+      </div>
+
+      <section class="countdown-block" aria-label="Обратный отсчёт до Нового года">
+        <h2 class="countdown-title" id="countdownTitle">До Нового года осталось</h2>
+        <div class="countdown-grid">
+          <div class="time-box">
+            <span class="time-value" id="cdDays">00</span>
+            <span class="time-unit">дней</span>
+          </div>
+          <div class="time-box">
+            <span class="time-value" id="cdHours">00</span>
+            <span class="time-unit">часов</span>
+          </div>
+          <div class="time-box">
+            <span class="time-value" id="cdMinutes">00</span>
+            <span class="time-unit">минут</span>
+          </div>
+          <div class="time-box">
+            <span class="time-value" id="cdSeconds">00</span>
+            <span class="time-unit">секунд</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Блок 3: 31 окошко-карточка на основном фоне -->
+    <section class="windows-section" aria-label="Календарь из 31 окошка">
+      <div class="windows-grid" id="calendarGrid"></div>
+    </section>
+  </div>
+
+  <dialog class="day-dialog" id="dayDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" type="button" aria-label="Закрыть карточку" autofocus>×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
