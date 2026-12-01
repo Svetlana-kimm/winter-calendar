@@ -1426,7 +1426,7 @@ body::after {
 
 .day-card:has(.w-card-video) .w-card-header { grid-area: date; padding-right: 0; }
 .day-card:has(.w-card-video) .w-card-title { grid-area: title; min-width: 0; overflow-wrap: anywhere; }
-.day-card:has(.w-card-video) .w-card-body { grid-area: copy; font-size: 1.05rem; }
+.day-card:has(.w-card-video) .w-card-body { grid-area: copy; font-size: 1rem; }
 
 .w-card-video {
   grid-area: video;
@@ -1443,7 +1443,7 @@ body::after {
     padding: 34px 12px 21px;
   }
 
-  .day-card:has(.w-card-video) .w-card-body { font-size: 0.95rem; }
+  .day-card:has(.w-card-video) .w-card-body { font-size: 0.85rem; }
 }
 
 
