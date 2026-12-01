@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Новогодний календарь команды</title>
+  <title>Новогодний календарь</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261202" />
 </head>
 <body>
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -22,9 +22,8 @@
       <div class="hero-copy">
         <span class="badge">Зимний выпуск • 31 день</span>
         <h1>Привет, коллеги!</h1>
-        <p>С первым днём декабря! Год уже подходит к концу. Чтобы немного выдохнуть и насладиться последними неделями декабря, будем каждый день открывать по окошку. За каждой дверцей — маленький повод отвлечься и улыбнуться.
-
-Пусть сегодня у каждого найдётся минутка на что-нибудь приятное. А начать можно прямо сейчас — оторвите первый листочек.</div>
+        <p>С первым днём декабря! Год уже подходит к концу. Чтобы немного выдохнуть и насладиться последними неделями декабря, будем каждый день открывать по окошку. За каждой дверцей — маленький повод отвлечься и улыбнуться. Пусть сегодня у каждого найдётся минутка на что-нибудь приятное.</p>
+      </div>
 
       <div class="tear-calendar-wrap">
         <div class="tear-pad" id="tearPad">
@@ -50,7 +49,7 @@
           </div>
         </div>
         <div class="tear-hint" id="tearHint" role="status">Потяните лист вниз или нажмите на него</div>
-        <a class="tear-jump" id="firstDoorLink" href="#day-1" hidden>Открой дверцу № 1</a>
+        <a class="tear-jump" id="tearDoorLink" href="#day-1" hidden>Открой дверцу № 1</a>
       </div>
     </header>
 
@@ -119,7 +118,7 @@
     <button class="dialog-close" type="button" aria-label="Закрыть карточку" autofocus>×</button>
     <div id="dialogContent"></div>
   </dialog>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261202-4"></script>
 </body>
 </html>
 

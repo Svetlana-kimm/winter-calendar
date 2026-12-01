@@ -1416,8 +1416,8 @@ body::after {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   grid-template-areas:
-    "date video"
-    "title video"
+    "date date"
+    "title title"
     "copy video";
   align-content: center;
   align-items: start;
@@ -1426,11 +1426,11 @@ body::after {
 
 .day-card:has(.w-card-video) .w-card-header { grid-area: date; padding-right: 0; }
 .day-card:has(.w-card-video) .w-card-title { grid-area: title; min-width: 0; overflow-wrap: anywhere; }
-.day-card:has(.w-card-video) .w-card-body { grid-area: copy; font-size: 1rem; }
+.day-card:has(.w-card-video) .w-card-body { grid-area: copy; font-size: 1.12rem; }
 
 .w-card-video {
   grid-area: video;
-  place-self: center;
+  place-self: start center;
   display: block;
   width: min(100%, 32.625vh, 225px);
   height: auto;
@@ -1443,7 +1443,7 @@ body::after {
     padding: 34px 12px 21px;
   }
 
-  .day-card:has(.w-card-video) .w-card-body { font-size: 0.85rem; }
+  .day-card:has(.w-card-video) .w-card-body { font-size: 1rem; }
 }
 
 
@@ -1459,3 +1459,74 @@ body::after {
 
 
 
+
+.day-dialog { width: min(660px, calc(100% - 24px)); max-width: none; }
+.day-dialog .day-card:not(.day-card--side-video) { align-items: stretch; }
+.day-dialog .w-card-body { max-width: 62ch; }
+.w-card-body ul, .w-card-body ol { margin: 0 0 .65em; padding-inline-start: 1.4em; }
+.w-card-body li + li { margin-top: .35em; }
+.w-card-body a { color: var(--red-deep); }
+.preview-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; }
+.preview-video { display: block; width: auto; max-width: 100%; max-height: 44vh; margin: 0 auto 5px; border-radius: 6px; }
+
+.calendar-card-picture { margin: 0; width: 100%; }
+.calendar-card-picture img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(300px, 42vh);
+  margin-inline: auto;
+  border-radius: 8px;
+  background: #f3e5c9;
+}
+.calendar-card-picture figcaption { margin-top: 6px; color: var(--ink-muted); font-size: .73rem; }
+
+.preview-videos { align-items: start; }
+.preview-video { margin-bottom: 0; }
+
+.calendar-card-picture--cropped img {
+  width: min(100%, 245px);
+  aspect-ratio: var(--picture-ratio);
+  max-height: none;
+  object-fit: cover;
+  object-position: var(--picture-position);
+}
+.calendar-card-picture--compact img { max-width: min(78%, 385px); }
+.calendar-card-picture figcaption { text-align: center; font-size: .85rem; }
+.preview-video--finale { width: min(100%, 255px); aspect-ratio: 1; }
+
+@media (min-width: 601px) {
+  .day-dialog:has(.day-card--side-media) { width: min(760px, calc(100% - 24px)); }
+  .day-dialog .day-card--side-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas: "date date" "title title" "copy media";
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(16px, 3vw, 28px);
+  }
+  .day-card--side-media .w-card-header { grid-area: date; }
+  .day-card--side-media .w-card-title { grid-area: title; }
+  .day-card--side-media .w-card-body { grid-area: copy; }
+  .day-card--side-media :is(.preview-videos, .calendar-card-picture) {
+    grid-area: media;
+    align-self: start;
+  }
+  .day-card--side-media .preview-video { max-height: min(54vh, 435px); }
+}
+
+@media (max-width: 450px) {
+  .day-dialog .day-card--side-video:has(.w-card-video) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "date" "title" "copy" "video";
+  }
+}
+
+.w-card-body p { margin: 0 0 .65em; }
+.w-card-body p:last-child { margin-bottom: 0; }
+.w-card-body .w-card-challenge {
+  margin-top: .9em;
+  padding-inline-start: .65em;
+  border-inline-start: 2px solid var(--red-line);
+  color: var(--red-deep);
+}
