@@ -985,9 +985,11 @@ body::after {
 
 [data-shape="diamond"] .illustrated-door { border-radius: 8px 8px 2px 2px; }
 [data-shape="diamond"] .door-glass {
-  inset: 15% 29% auto;
-  height: 28%;
-  transform: rotate(45deg);
+  inset: 13% 0 auto;
+  width: min(46%, 45px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
   border-radius: 1px;
 }
 
