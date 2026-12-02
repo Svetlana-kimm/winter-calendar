@@ -32,7 +32,7 @@ const ENTRIES = {
   },
   "3": {
     "title": "Кто на фото? № 1",
-    "text": "Открываем детский фотоархив команды. Кто из коллег на этом снимке? Запомните свою первую догадку, особенно если потом передумаете."
+    "text": "Открываем детский фотоархив команды. Угадайте, кто из коллег на этом снимке!"
   },
   "4": {
     "title": "Новый год в Эквадоре",
@@ -53,6 +53,10 @@ const ENTRIES = {
       {
         "src": "media/edited/21983133895231.mp4",
         "caption": "Когда собралась домой, а на часах ещё 10:27"
+      },
+      {
+        "src": "media/edited/22023346915903.mp4",
+        "caption": "Когда объясняешь коллеге то, в чём сам ещё не разобрался"
       }
     ]
   },
@@ -775,7 +779,7 @@ function buildInlineCardElement(day, entry) {
   if (challengeDays.has(day)) {
     const rule = document.createElement("p");
     rule.className = "w-card-challenge";
-    const reward = day === 2 ? "Первый балл" : "Приз";
+    const reward = { 2: "Первый балл", 3: "2 балла" }[day] ?? "Приз";
     rule.textContent = reward + " получит тот, кто первым напишет правильный ответ в обсуждении к моему сообщению в чате до 12:00.";
     body.appendChild(rule);
   }
@@ -1182,14 +1186,3 @@ hangPineOrnaments();
 createSnowflakes();
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
-
-
-
-
-
-
-
-
-
-
